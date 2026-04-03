@@ -1,9 +1,16 @@
 const express = require("express");
+const mongoose = require("mongoose");
+const dotenv = require("dotenv");
 const demoRouter = require("./routes/demoRoutes");
+const userRouter = require("./routes/userRoutes");
+
+dotenv.config();
 
 const app = express();
+app.use(express.json());
 
 app.use("/demo", demoRouter);
+app.use("/users", userRouter);
 
 app.use("/{*a}", (req, res) => {
   res.status(404).json({
@@ -11,6 +18,14 @@ app.use("/{*a}", (req, res) => {
   });
 });
 
-app.listen(3000, () => {
-  console.log("Server is running");
-});
+mongoose
+  .connect(process.env.MONGODB_URL)
+  .then(() => {
+    console.log("MongoDB connected");
+    app.listen(process.env.PORT, () => {
+      console.log("Server is running", process.env.PORT);
+    });
+  })
+  .catch((err) => {
+    console.log(err.message);
+  });
