@@ -1,16 +1,20 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
+const cookieParser = require("cookie-parser");
 const demoRouter = require("./routes/demoRoutes");
 const userRouter = require("./routes/userRoutes");
+const authRouter = require("./routes/authRoutes");
 
 dotenv.config();
 
 const app = express();
 app.use(express.json());
+app.use(cookieParser());
 
 app.use("/demo", demoRouter);
 app.use("/users", userRouter);
+app.use("/auth", authRouter);
 
 app.use("/{*a}", (req, res) => {
   res.status(404).json({
