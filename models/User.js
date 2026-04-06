@@ -11,10 +11,15 @@ const userSchema = new mongoose.Schema({
     min: 18,
     max: 100,
     required: true,
+    default: 18,
   },
   email: {
     type: String,
     unique: true,
+    required: true,
+  },
+  password: {
+    type: String,
   },
 });
 
