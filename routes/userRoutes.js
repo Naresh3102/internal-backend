@@ -6,14 +6,18 @@ const {
   updateUser,
   deleteUser,
 } = require("../controllers/userController");
-const { protect } = require("../middlewares/authMiddlewares");
+const {
+  protect,
+  isAdmin,
+  authorize,
+} = require("../middlewares/authMiddlewares");
 
 const userRouter = express.Router();
 
-userRouter.get("/", protect, getAllUsers);
-userRouter.post("/", protect, createUser);
-userRouter.get("/:userId", getUserById);
-userRouter.put("/:userId", updateUser);
-userRouter.delete("/:userId", deleteUser);
+userRouter.get("/", protect, authorize("admin", "superadmin"), getAllUsers);
+userRouter.post("/", protect, authorize("admin"), createUser);
+userRouter.get("/:userId", protect, getUserById);
+userRouter.put("/:userId", protect, isAdmin, updateUser);
+userRouter.delete("/:userId", protect, isAdmin, deleteUser);
 
 module.exports = userRouter;

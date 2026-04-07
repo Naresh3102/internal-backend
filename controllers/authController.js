@@ -44,7 +44,7 @@ const login = async (req, res) => {
     // find() - Array. may be empty if no values available
     // findOne() - Single data. May be null if no data available
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email }).select("+password");
 
     if (!user) {
       return res.status(400).json({
@@ -61,7 +61,7 @@ const login = async (req, res) => {
     }
 
     const token = jwt.sign(
-      { email: user.email, name: user.name },
+      { email: user.email, role: user.role, _id: user._id },
       process.env.JWT_SECRET,
       {
         expiresIn: "1h",
