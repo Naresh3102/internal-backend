@@ -1,6 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
+const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const demoRouter = require("./routes/demoRoutes");
 const userRouter = require("./routes/userRoutes");
@@ -9,6 +10,12 @@ const authRouter = require("./routes/authRoutes");
 dotenv.config();
 
 const app = express();
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(cookieParser());
 

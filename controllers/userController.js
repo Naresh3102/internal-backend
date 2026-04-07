@@ -44,6 +44,14 @@ const getUserById = async (req, res) => {
   try {
     const { userId } = req.params;
 
+    const loggedUser = req.user;
+
+    if (loggedUser.role !== "admin" && loggedUser._id !== userId) {
+      return res.status(403).json({
+        message: "You don't have access to view this user",
+      });
+    }
+
     const user = await User.findById(userId);
 
     if (!user) {
@@ -83,7 +91,7 @@ const updateUser = async (req, res) => {
         email,
       },
       { returnDocument: "after", runValidators: true },
-    );
+    ).select("-__v -role");
 
     if (!updatedUser) {
       return res.status(404).json({
